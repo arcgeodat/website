@@ -1,0 +1,11 @@
+import{c as o,j as e}from"./index-L_-W1ND-.js";import{r as l,L as s}from"./react-vendor-BTlmdtoT.js";/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const r=o("ArrowLeft",[["path",{d:"m12 19-7-7 7-7",key:"1l729n"}],["path",{d:"M19 12H5",key:"x3x0zl"}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const c=o("Construction",[["rect",{x:"2",y:"6",width:"20",height:"8",rx:"1",key:"1estib"}],["path",{d:"M17 14v7",key:"7m2elx"}],["path",{d:"M7 14v7",key:"1cm7wv"}],["path",{d:"M17 3v3",key:"1v4jwn"}],["path",{d:"M7 3v3",key:"7o6guu"}],["path",{d:"M10 14 2.3 6.3",key:"1023jk"}],["path",{d:"m14 6 7.7 7.7",key:"1s8pl2"}],["path",{d:"m8 6 8 8",key:"hl96qh"}]]),p=({translations:t})=>{const[n,i]=l.useState("all"),[a,x]=l.useState(null);return e.jsx("section",{className:"pt-20 min-h-screen bg-gray-50 flex items-center justify-center",children:e.jsx("div",{className:"max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center",children:e.jsxs("div",{className:"bg-white rounded-2xl shadow-xl p-12 border-2 border-blue-100",children:[e.jsx("div",{className:"inline-flex items-center justify-center w-20 h-20 bg-blue-100 rounded-full mx-auto mb-6",children:e.jsx(c,{className:"h-10 w-10 text-blue-700"})}),e.jsx("h1",{className:"text-3xl lg:text-4xl font-bold text-gray-900 mb-4",children:t.portfolio.inDevelopment.title}),e.jsx("p",{className:"text-lg text-gray-600 mb-8 leading-relaxed",children:t.portfolio.inDevelopment.message}),e.jsxs("div",{className:"flex flex-col sm:flex-row gap-4 justify-center",children:[e.jsxs(s,{to:"/",className:"inline-flex items-center justify-center px-6 py-3 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition-colors font-semibold",children:[e.jsx(r,{className:"h-5 w-5 mr-2"}),t.portfolio.inDevelopment.backHome]}),e.jsx(s,{to:"/contact",className:"inline-flex items-center justify-center px-6 py-3 bg-white text-blue-800 border-2 border-blue-800 rounded-lg hover:bg-blue-50 transition-colors font-semibold",children:t.portfolio.inDevelopment.contactUs})]})]})})})};export{p as default};
