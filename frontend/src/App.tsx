@@ -77,14 +77,14 @@ const AppRoutes: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Keep state in sync if the user navigates to a URL containing ?lang=
+  // Keep state in sync if the URL query changes externally (e.g. ?lang=en or ?lang=ru)
   useEffect(() => {
     const urlLang = new URLSearchParams(location.search).get('lang');
-    if (isSupportedLang(urlLang) && urlLang !== language) {
+    if (isSupportedLang(urlLang)) {
       setLanguageState(urlLang);
       localStorage.setItem('arcgeodat_lang', urlLang);
     }
-  }, [location.search, language]);
+  }, [location.search]);
 
   useEffect(() => {
     document.documentElement.lang = language;
