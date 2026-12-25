@@ -9,4 +9,4 @@ Disallow: /approvals
 Disallow: /users
 Disallow: /settings
 
-Sitemap: https://arcgeodat.md/sitemap.xml
+Sitemap: https://arcgeodat.com/sitemap.xml
