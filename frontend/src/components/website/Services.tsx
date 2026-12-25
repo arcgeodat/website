@@ -1,13 +1,13 @@
 import React from 'react';
 import { FileCheck, Ruler, Map, Box, Users, ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+import type { Translations } from '../../translations';
 
 interface ServicesProps {
-  translations: any;
+  translations: Translations;
 }
 
 const Services: React.FC<ServicesProps> = ({ translations }) => {
-  const navigate = useNavigate();
   const services = [
     {
       icon: FileCheck,
@@ -104,19 +104,19 @@ const Services: React.FC<ServicesProps> = ({ translations }) => {
           <h3 className="text-2xl font-bold mb-4">{translations.services.cta.title}</h3>
           <p className="text-blue-100 mb-8 max-w-2xl mx-auto">{translations.services.cta.description}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={() => navigate('contact')}
+            <Link
+              to="/contact"
               className="inline-flex items-center px-8 py-3 bg-white text-blue-800 rounded-lg hover:bg-gray-100 transition-colors font-semibold"
             >
               {translations.services.cta.contact}
               <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-            <button
-              onClick={() => navigate('portfolio')}
+            </Link>
+            <Link
+              to="/portfolio"
               className="inline-flex items-center px-8 py-3 border-2 border-white text-white rounded-lg hover:bg-white hover:text-blue-800 transition-colors font-semibold"
             >
               {translations.services.cta.portfolio}
-            </button>
+            </Link>
           </div>
         </div>
       </div>

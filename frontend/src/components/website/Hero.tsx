@@ -1,32 +1,23 @@
 import React from 'react';
-import { ArrowRight, Award, Users, CheckCircle, Phone, HandPlatter } from 'lucide-react';
+import { ArrowRight, Award, Users, CheckCircle, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import type { Translations } from '../../translations';
 
 interface HeroProps {
-  translations: any;
+  translations: Translations;
 }
 
 const Hero: React.FC<HeroProps> = ({ translations }) => {
-
-  const handleNavigation = (partId: string) => {
-    const element = document.getElementById(partId);
-    if (element) {
-      const offset = -100; // scroll a bit above the element
-      const y = element.getBoundingClientRect().top + window.scrollY + offset;
-
-      window.scrollTo({
-        top: y,
-        behavior: 'smooth',
-      });
-    }
-  };
-
   return (
     <section className="pt-20 min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <div id='home' className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4">
+              <div
+                id="home"
+                className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4"
+              >
                 <CheckCircle className="h-4 w-4 mr-2" />
                 {translations.hero.certified}
               </div>
@@ -67,13 +58,13 @@ const Hero: React.FC<HeroProps> = ({ translations }) => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => handleNavigation('contact')}
+              <Link
+                to="/contact"
                 className="inline-flex items-center justify-center px-8 py-4 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition-colors font-semibold shadow-lg group"
               >
                 {translations.hero.cta}
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
               <a
                 href="tel:+37368534760"
                 className="inline-flex items-center justify-center px-8 py-4 border-2 border-blue-800 text-blue-800 rounded-lg hover:bg-blue-800 hover:text-white transition-colors font-semibold"
@@ -87,8 +78,12 @@ const Hero: React.FC<HeroProps> = ({ translations }) => {
           <div className="relative">
             <div className="relative z-10 bg-white rounded-2xl shadow-2xl p-8">
               <img
-                src="/engineer.jpg"
-                alt="Professional surveying equipment"
+                src="/engineer.webp"
+                alt="Inginer geodez cu echipament topografic profesional - Arcgeodat Moldova"
+                width={800}
+                height={600}
+                fetchPriority="high"
+                decoding="async"
                 className="rounded-xl w-full h-80 object-cover"
               />
               <div className="mt-6 grid grid-cols-3 gap-4 text-center">
@@ -113,24 +108,26 @@ const Hero: React.FC<HeroProps> = ({ translations }) => {
         {/* Trust Indicators */}
         <div className="mt-20 pt-12 border-t border-gray-200">
           <div className="text-center mb-8">
-            <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">{translations.hero.trustedBy}</p>
+            <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">
+              {translations.hero.trustedBy}
+            </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-60">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-75">
             <div className="text-center">
               <div className="text-lg font-bold text-gray-700">{translations.hero.certifications.iso}</div>
-              <div className="text-xs text-gray-500">ISO 9001:2015</div>
+              <div className="text-xs text-gray-600">ISO 9001:2015</div>
             </div>
             <div className="text-center">
               <div className="text-lg font-bold text-gray-700">{translations.hero.certifications.licensed}</div>
-              <div className="text-xs text-gray-500">{translations.hero.certifications.moldovaLicense}</div>
+              <div className="text-xs text-gray-600">{translations.hero.certifications.moldovaLicense}</div>
             </div>
             <div className="text-center">
               <div className="text-lg font-bold text-gray-700">{translations.hero.certifications.experience}</div>
-              <div className="text-xs text-gray-500">{translations.hero.certifications.established}</div>
+              <div className="text-xs text-gray-600">{translations.hero.certifications.established}</div>
             </div>
             <div className="text-center">
               <div className="text-lg font-bold text-gray-700">{translations.hero.certifications.insured}</div>
-              <div className="text-xs text-gray-500">{translations.hero.certifications.liability}</div>
+              <div className="text-xs text-gray-600">{translations.hero.certifications.liability}</div>
             </div>
           </div>
         </div>

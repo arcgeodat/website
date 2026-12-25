@@ -1,8 +1,9 @@
 import React from 'react';
-import { Target, Eye, Award, Users, Shield, CheckCircle } from 'lucide-react';
+import { Target, Eye, CheckCircle } from 'lucide-react';
+import type { Translations } from '../../translations';
 
 interface AboutProps {
-  translations: any;
+  translations: Translations;
 }
 
 const About: React.FC<AboutProps> = ({ translations }) => {
@@ -46,10 +47,13 @@ const About: React.FC<AboutProps> = ({ translations }) => {
           <div className="relative">
             <div className="bg-white rounded-2xl shadow-xl px-12 py-14 mb-12">
               <img
-                src="https://images.pexels.com/photos/6615239/pexels-photo-6615239.jpeg"
-                alt="Professional planning and surveying"
+                src="/about-surveying.webp"
+                alt="Planificare topografică și documentație cadastrală Arcgeodat"
+                width={800}
+                height={533}
                 className="rounded-xl w-full h-64 object-cover mb-6 -mt-6"
-                loading='lazy'
+                loading="lazy"
+                decoding="async"
               />
               <div className="space-y-4">
                 <h4 className="text-lg font-bold text-gray-900">{translations.about.team.title}</h4>

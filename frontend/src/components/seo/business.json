@@ -1,0 +1,30 @@
+{
+  "siteUrl": "https://arcgeodat.com",
+  "ogImage": "https://arcgeodat.com/og-image.jpg",
+  "logo": "https://arcgeodat.com/logo-removebg.png",
+  "name": "Arcgeodat",
+  "legalName": "Arcgeodat SRL",
+  "description": "Servicii geodezice profesionale în Moldova: documentație cadastrală, ridicări topografice, măsurători și modelare 3D a terenurilor.",
+  "telephone": "+373 68 534 760",
+  "email": "arcgeodat@gmail.com",
+  "street": "str. Miron Costin 25, of. 116",
+  "city": "Chișinău",
+  "region": "Chișinău",
+  "postalCode": "2068",
+  "country": "MD",
+  "latitude": 47.0497,
+  "longitude": 28.869,
+  "priceRange": "$$",
+  "openingHours": [
+    {
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "dayOfWeek": ["Saturday"],
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ]
+}

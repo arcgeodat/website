@@ -1,29 +1,36 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { Calendar, MapPin, ArrowLeft, ExternalLink, Construction } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router-dom';
+import type { Translations } from '../../translations';
 
 interface PortfolioPageProps {
-  translations: any;
+  translations: Translations;
+}
+
+type CategoryKey = 'all' | 'residential' | 'commercial' | 'infrastructure' | 'agricultural' | 'industrial';
+
+interface PortfolioProject {
+  id: number;
+  title: string;
+  description: string;
+  fullDescription: string;
+  image: string;
+  location: string;
+  year: string;
+  categoryKey: Exclude<CategoryKey, 'all'>;
+  categoryLabel: string;
+  area: string;
+  duration: string;
+  services: string[];
 }
 
 // Feature flag to control portfolio visibility
 const IS_PORTFOLIO_IN_DEVELOPMENT = true;
 
 const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
-  // Call all hooks unconditionally first (React rules of hooks)
-  const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = React.useState(
-    translations.portfolio?.categories?.all || "All Projects"
-  );
-  const [selectedProject, setSelectedProject] = React.useState<any>(null);
+  const [selectedCategoryKey, setSelectedCategoryKey] = useState<CategoryKey>('all');
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (!IS_PORTFOLIO_IN_DEVELOPMENT) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
-
-  // Show "in development" message if flag is enabled
   if (IS_PORTFOLIO_IN_DEVELOPMENT) {
     return (
       <section className="pt-20 min-h-screen bg-gray-50 flex items-center justify-center">
@@ -33,25 +40,25 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
               <Construction className="h-10 w-10 text-blue-700" />
             </div>
             <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              {translations.portfolio?.inDevelopment?.title || "Portfolio Currently in Development"}
+              {translations.portfolio.inDevelopment.title}
             </h1>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              {translations.portfolio?.inDevelopment?.message || "We're working hard to showcase our amazing projects. Please check back soon!"}
+              {translations.portfolio.inDevelopment.message}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => navigate('/')}
+              <Link
+                to="/"
                 className="inline-flex items-center justify-center px-6 py-3 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition-colors font-semibold"
               >
                 <ArrowLeft className="h-5 w-5 mr-2" />
-                {translations.portfolio?.inDevelopment?.backHome || "Back to Home"}
-              </button>
-              <button
-                onClick={() => navigate('/contact')}
+                {translations.portfolio.inDevelopment.backHome}
+              </Link>
+              <Link
+                to="/contact"
                 className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-800 border-2 border-blue-800 rounded-lg hover:bg-blue-50 transition-colors font-semibold"
               >
-                {translations.portfolio?.inDevelopment?.contactUs || "Contact Us"}
-              </button>
+                {translations.portfolio.inDevelopment.contactUs}
+              </Link>
             </div>
           </div>
         </div>
@@ -59,124 +66,116 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
     );
   }
 
-  const projects = [
+  const projects: PortfolioProject[] = [
     {
       id: 1,
       title: translations.portfolio.projects.residential.title,
       description: translations.portfolio.projects.residential.description,
       fullDescription: translations.portfolio.projects.residential.fullDescription,
-      image: "https://images.pexels.com/photos/280222/pexels-photo-280222.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/280222/pexels-photo-280222.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.residential.location,
-      year: "2024",
-      category: translations.portfolio.categories.residential,
-      area: "2,500 m²",
-      duration: "3 weeks",
-      services: [
-        translations.services.cadastral.title,
-        translations.services.surveying.title
-      ]
+      year: '2024',
+      categoryKey: 'residential',
+      categoryLabel: translations.portfolio.categories.residential,
+      area: '2,500 m²',
+      duration: '3 weeks',
+      services: [translations.services.cadastral.title, translations.services.surveying.title],
     },
     {
       id: 2,
       title: translations.portfolio.projects.commercial.title,
       description: translations.portfolio.projects.commercial.description,
       fullDescription: translations.portfolio.projects.commercial.fullDescription,
-      image: "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.commercial.location,
-      year: "2023",
-      category: translations.portfolio.categories.commercial,
-      area: "15,000 m²",
-      duration: "8 weeks",
-      services: [
-        translations.services.topographic.title,
-        translations.services.modeling.title
-      ]
+      year: '2023',
+      categoryKey: 'commercial',
+      categoryLabel: translations.portfolio.categories.commercial,
+      area: '15,000 m²',
+      duration: '8 weeks',
+      services: [translations.services.topographic.title, translations.services.modeling.title],
     },
     {
       id: 3,
       title: translations.portfolio.projects.infrastructure.title,
       description: translations.portfolio.projects.infrastructure.description,
       fullDescription: translations.portfolio.projects.infrastructure.fullDescription,
-      image: "https://images.pexels.com/photos/1098365/pexels-photo-1098365.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/1098365/pexels-photo-1098365.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.infrastructure.location,
-      year: "2023",
-      category: translations.portfolio.categories.infrastructure,
-      area: "50 km",
-      duration: "12 weeks",
-      services: [
-        translations.services.topographic.title,
-        translations.services.surveying.title
-      ]
+      year: '2023',
+      categoryKey: 'infrastructure',
+      categoryLabel: translations.portfolio.categories.infrastructure,
+      area: '50 km',
+      duration: '12 weeks',
+      services: [translations.services.topographic.title, translations.services.surveying.title],
     },
     {
       id: 4,
       title: translations.portfolio.projects.agricultural.title,
       description: translations.portfolio.projects.agricultural.description,
       fullDescription: translations.portfolio.projects.agricultural.fullDescription,
-      image: "https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.agricultural.location,
-      year: "2024",
-      category: translations.portfolio.categories.agricultural,
-      area: "100 ha",
-      duration: "6 weeks",
-      services: [
-        translations.services.cadastral.title,
-        translations.services.surveying.title
-      ]
+      year: '2024',
+      categoryKey: 'agricultural',
+      categoryLabel: translations.portfolio.categories.agricultural,
+      area: '100 ha',
+      duration: '6 weeks',
+      services: [translations.services.cadastral.title, translations.services.surveying.title],
     },
     {
       id: 5,
       title: translations.portfolio.projects.industrial.title,
       description: translations.portfolio.projects.industrial.description,
       fullDescription: translations.portfolio.projects.industrial.fullDescription,
-      image: "https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.industrial.location,
-      year: "2023",
-      category: translations.portfolio.categories.industrial,
-      area: "25,000 m²",
-      duration: "10 weeks",
-      services: [
-        translations.services.modeling.title,
-        translations.services.consulting.title
-      ]
+      year: '2023',
+      categoryKey: 'industrial',
+      categoryLabel: translations.portfolio.categories.industrial,
+      area: '25,000 m²',
+      duration: '10 weeks',
+      services: [translations.services.modeling.title, translations.services.consulting.title],
     },
     {
       id: 6,
       title: translations.portfolio.projects.topographic.title,
       description: translations.portfolio.projects.topographic.description,
       fullDescription: translations.portfolio.projects.topographic.fullDescription,
-      image: "https://images.pexels.com/photos/87611/pexels-photo-87611.jpeg?auto=compress&cs=tinysrgb&w=800",
+      image: 'https://images.pexels.com/photos/87611/pexels-photo-87611.jpeg?auto=compress&cs=tinysrgb&w=800',
       location: translations.portfolio.projects.topographic.location,
-      year: "2024",
-      category: translations.portfolio.categories.residential,
-      area: "5,000 m²",
-      duration: "4 weeks",
-      services: [
-        translations.services.topographic.title,
-        translations.services.modeling.title
-      ]
-    }
+      year: '2024',
+      categoryKey: 'residential',
+      categoryLabel: translations.portfolio.categories.residential,
+      area: '5,000 m²',
+      duration: '4 weeks',
+      services: [translations.services.topographic.title, translations.services.modeling.title],
+    },
   ];
 
-  const categories = [
-    translations.portfolio.categories.all,
-    translations.portfolio.categories.residential,
-    translations.portfolio.categories.commercial,
-    translations.portfolio.categories.infrastructure,
-    translations.portfolio.categories.agricultural,
-    translations.portfolio.categories.industrial
+  const categories: { key: CategoryKey; label: string }[] = [
+    { key: 'all', label: translations.portfolio.categories.all },
+    { key: 'residential', label: translations.portfolio.categories.residential },
+    { key: 'commercial', label: translations.portfolio.categories.commercial },
+    { key: 'infrastructure', label: translations.portfolio.categories.infrastructure },
+    { key: 'agricultural', label: translations.portfolio.categories.agricultural },
+    { key: 'industrial', label: translations.portfolio.categories.industrial },
   ];
 
-  const filteredProjects = selectedCategory === translations.portfolio.categories.all
-    ? projects
-    : projects.filter(project => project.category === selectedCategory);
+  const filteredProjects =
+    selectedCategoryKey === 'all'
+      ? projects
+      : projects.filter((project) => project.categoryKey === selectedCategoryKey);
+
+  const selectedProject = projects.find((p) => p.id === selectedProjectId) ?? null;
 
   if (selectedProject) {
     return (
       <section className="pt-20 min-h-screen bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <button
-            onClick={() => setSelectedProject(null)}
+            type="button"
+            onClick={() => setSelectedProjectId(null)}
             className="inline-flex items-center text-blue-700 hover:text-blue-800 mb-8 font-medium"
           >
             <ArrowLeft className="h-5 w-5 mr-2" />
@@ -194,7 +193,7 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
               <div className="absolute bottom-6 left-6 text-white">
                 <div className="flex items-center space-x-4 mb-2">
                   <span className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm">
-                    {selectedProject.category}
+                    {selectedProject.categoryLabel}
                   </span>
                   <span className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm">
                     {selectedProject.year}
@@ -226,15 +225,22 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
 
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{translations.portfolio.projectDetails.description}</h3>
+                  <h2 className="text-xl font-bold text-gray-900 mb-3">
+                    {translations.portfolio.projectDetails.description}
+                  </h2>
                   <p className="text-gray-600 leading-relaxed">{selectedProject.fullDescription}</p>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{translations.portfolio.projectDetails.services}</h3>
+                  <h2 className="text-xl font-bold text-gray-900 mb-3">
+                    {translations.portfolio.projectDetails.services}
+                  </h2>
                   <div className="flex flex-wrap gap-2">
-                    {selectedProject.services.map((service: string, index: number) => (
-                      <span key={index} className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                    {selectedProject.services.map((service, index) => (
+                      <span
+                        key={index}
+                        className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+                      >
                         {service}
                       </span>
                     ))}
@@ -242,13 +248,13 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
                 </div>
 
                 <div className="pt-6 border-t">
-                  <button
-                    onClick={() => navigate('contact')}
+                  <Link
+                    to="/contact"
                     className="inline-flex items-center px-6 py-3 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition-colors font-semibold"
                   >
                     {translations.portfolio.projectDetails.contactUs}
                     <ExternalLink className="ml-2 h-5 w-5" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -265,7 +271,9 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
           <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4">
             {translations.portfolio.badge}
           </div>
-          <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">{translations.portfolio.title}</h1>
+          <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+            {translations.portfolio.title}
+          </h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             {translations.portfolio.subtitle}
           </p>
@@ -273,16 +281,18 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
 
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <button
-              key={index}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full font-medium transition-colors ${selectedCategory === category
-                ? 'bg-blue-800 text-white'
-                : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-800'
-                }`}
+              key={category.key}
+              type="button"
+              onClick={() => setSelectedCategoryKey(category.key)}
+              className={`px-6 py-2 rounded-full font-medium transition-colors ${
+                selectedCategoryKey === category.key
+                  ? 'bg-blue-800 text-white'
+                  : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-800'
+              }`}
             >
-              {category}
+              {category.label}
             </button>
           ))}
         </div>
@@ -295,11 +305,11 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
               role="button"
               tabIndex={0}
               className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer"
-              onClick={() => setSelectedProject(project)}
+              onClick={() => setSelectedProjectId(project.id)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  setSelectedProject(project);
+                  setSelectedProjectId(project.id);
                 }
               }}
             >
@@ -307,11 +317,12 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4">
                   <span className="bg-white/90 backdrop-blur-sm text-gray-800 px-3 py-1 rounded-full text-xs font-semibold">
-                    {project.category}
+                    {project.categoryLabel}
                   </span>
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -326,22 +337,18 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
                   <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-blue-600 transition-colors" />
                 </div>
 
-                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-800 transition-colors">
+                <h2 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-800 transition-colors">
                   {project.title}
-                </h3>
+                </h2>
 
-                <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                  {project.description}
-                </p>
+                <p className="text-gray-600 text-sm mb-4 leading-relaxed">{project.description}</p>
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center text-sm text-gray-500">
                     <MapPin className="h-4 w-4 mr-1" />
                     {project.location}
                   </div>
-                  <div className="text-sm font-medium text-blue-700">
-                    {project.area}
-                  </div>
+                  <div className="text-sm font-medium text-blue-700">{project.area}</div>
                 </div>
               </div>
             </div>
@@ -350,15 +357,17 @@ const PortfolioPage: React.FC<PortfolioPageProps> = ({ translations }) => {
 
         {/* Call to Action */}
         <div className="text-center bg-white rounded-2xl p-12 shadow-lg">
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">{translations.portfolio.cta.title}</h3>
-          <p className="text-gray-600 mb-8 max-w-2xl mx-auto">{translations.portfolio.cta.description}</p>
-          <button
-            onClick={() => navigate('contact')}
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">{translations.portfolio.cta.title}</h2>
+          <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+            {translations.portfolio.cta.description}
+          </p>
+          <Link
+            to="/contact"
             className="inline-flex items-center px-8 py-3 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition-colors font-semibold"
           >
             {translations.portfolio.cta.contact}
             <ExternalLink className="ml-2 h-5 w-5" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

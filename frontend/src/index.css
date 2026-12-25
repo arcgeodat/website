@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --radius: 0.625rem;
-    /* default radius */
+html {
+  scroll-behavior: smooth;
 }

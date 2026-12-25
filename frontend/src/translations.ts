@@ -1,5 +1,3 @@
-import { fail } from "assert";
-
 export const translations = {
   en: {
     tagline: "Professional Geodetic Services",
@@ -259,6 +257,17 @@ export const translations = {
       rights: "All rights reserved.",
       privacy: "Privacy Policy",
       terms: "Terms of Service"
+    },
+    seo: {
+      homeTitle: "Arcgeodat | Professional Geodetic & Cadastral Services in Moldova",
+      homeDescription: "Licensed geodetic and cadastral services in Moldova: land surveying, topographic mapping, cadastral documentation, and 3D terrain modeling in Chișinău.",
+      homeKeywords: "geodetic services Moldova, land surveying Chișinău, cadastral documentation, topographic mapping, 3D terrain modeling, Arcgeodat",
+      contactTitle: "Contact - Request a Quote",
+      contactDescription: "Contact Arcgeodat for licensed geodetic and cadastral services in Moldova. Request a free quote by phone, email, or online form.",
+      contactKeywords: "contact Arcgeodat, land surveying quote Moldova, cadastral services Chișinău",
+      portfolioTitle: "Portfolio - Completed Projects",
+      portfolioDescription: "Explore geodetic, topographic, and cadastral projects completed by Arcgeodat across Moldova.",
+      portfolioKeywords: "geodetic portfolio Moldova, topographic surveying projects, cadastral case studies"
     }
   },
   ro: {
@@ -519,6 +528,17 @@ export const translations = {
       rights: "Toate drepturile rezervate.",
       privacy: "Politica de Confidențialitate",
       terms: "Termenii de Serviciu"
+    },
+    seo: {
+      homeTitle: "Arcgeodat | Servicii Geodezice și Cadastrale în Moldova",
+      homeDescription: "Servicii geodezice profesionale în Moldova: documentație cadastrală, ridicări topografice, măsurători și modelare 3D a terenurilor. Firmă licențiată în Chișinău.",
+      homeKeywords: "servicii geodezice, cadastru Moldova, ridicare topografică, măsurători cadastrale, modelare 3D teren, Arcgeodat, Chișinău",
+      contactTitle: "Contact - Cere o Ofertă",
+      contactDescription: "Contactează Arcgeodat pentru servicii geodezice și cadastrale în Moldova. Cere o ofertă gratuită prin telefon, email sau formularul online.",
+      contactKeywords: "contact Arcgeodat, ofertă cadastru, ofertă topografie Moldova, geodezie Chișinău",
+      portfolioTitle: "Portofoliu - Proiecte Realizate",
+      portfolioDescription: "Portofoliu de proiecte geodezice și cadastrale realizate de Arcgeodat în Moldova: studii de caz, ridicări topografice și documentație cadastrală.",
+      portfolioKeywords: "portofoliu geodezie, proiecte cadastrale Moldova, studii de caz topografie"
     }
   },
   ru: {
@@ -779,6 +799,20 @@ export const translations = {
       rights: "Все права защищены.",
       privacy: "Политика Конфиденциальности",
       terms: "Условия Обслуживания"
+    },
+    seo: {
+      homeTitle: "Arcgeodat | Геодезические и Кадастровые Услуги в Молдове",
+      homeDescription: "Профессиональные геодезические услуги в Молдове: кадастровая документация, топографическая съемка, межевание и 3D моделирование рельефа в Кишиневе.",
+      homeKeywords: "геодезические услуги Молдова, кадастр Кишинев, топографическая съемка, межевание участков, 3D моделирование рельефа, Arcgeodat",
+      contactTitle: "Контакты - Запросить Расчет",
+      contactDescription: "Свяжитесь с Arcgeodat для получения лицензированных геодезических и кадастровых услуг в Молдове. Бесплатная консультация по телефону, email или онлайн.",
+      contactKeywords: "контакты Arcgeodat, геодезия Кишинев, кадастровые услуги Молдова",
+      portfolioTitle: "Портфолио - Выполненные Проекты",
+      portfolioDescription: "Портфолио геодезических, топографических и кадастровых проектов, выполненных компанией Arcgeodat по всей Молдове.",
+      portfolioKeywords: "портфолио геодезия Молдова, проекты топографической съемки, кадастровые работы"
     }
   }
 };
+
+export type SupportedLang = keyof typeof translations;
+export type Translations = typeof translations.ro;

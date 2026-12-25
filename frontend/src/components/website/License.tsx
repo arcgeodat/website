@@ -1,8 +1,9 @@
 import React from 'react';
 import { Award, FileText, ExternalLink, Shield } from 'lucide-react';
+import type { Translations } from '../../translations';
 
 interface LicenseProps {
-    translations: any;
+    translations: Translations;
 }
 
 const License: React.FC<LicenseProps> = ({ translations }) => {
