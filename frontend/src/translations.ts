@@ -37,7 +37,7 @@ export const translations = {
     about: {
       badge: "About us",
       title: "About us",
-      description: "With over 15 years of experience in geodetic and geographic services, Arcgeodat has established itself as a trusted partner for private individuals and businesses across Moldova. We combine traditional surveying expertise with cutting-edge technology to deliver millimeter-precise, reliable results that meet national standards.",
+      description: "With over 15 years of experience in geodetic, topographic, and cadastral services, Arcgeodat has established itself as a trusted partner for private individuals and businesses across Moldova. We combine traditional surveying expertise with cutting-edge technology to deliver millimeter-precise, reliable results that meet national standards.",
       highlights: [
         "Licensed geodetic engineers with national certifications",
         "State-of-the-art surveying equipment and GPS technology",
@@ -308,7 +308,7 @@ export const translations = {
     about: {
       badge: "Despre noi",
       title: "Despre noi",
-      description: "Cu peste 15 ani de experiență în servicii geodezice și geografice, Arcgeodat s-a stabilit ca un partener de încredere pentru persoane fizice și afaceri din Moldova. Combinăm expertiza tradițională de topografie cu tehnologia de ultimă generație pentru a livra rezultate precise milimetric și de încredere care respectă standardele naționale.",
+      description: "Cu peste 15 ani de experiență în servicii geodezice, topografice și cadastrale, Arcgeodat s-a stabilit ca un partener de încredere pentru persoane fizice și afaceri din Moldova. Combinăm expertiza tradițională de topografie cu tehnologia de ultimă generație pentru a livra rezultate precise milimetric și de încredere care respectă standardele naționale.",
       highlights: [
         "Ingineri geodezi licențiați cu certificări naționale",
         "Echipamente de topografie de ultimă generație și tehnologie GPS",
@@ -579,7 +579,7 @@ export const translations = {
     about: {
       badge: "О Компании Arcgeodat",
       title: "О Компании Arcgeodat",
-      description: "Имея более 15 лет опыта в области геодезических и географических услуг, Arcgeodat зарекомендовала себя как надежный партнер для частных лиц и предприятий по всей Молдове. Мы сочетаем традиционный опыт съемки с передовыми технологиями для получения миллиметрово точных и надежных результатов, соответствующих международным стандартам.",
+      description: "Имея более 15 лет опыта в области геодезических, топографических и кадастровых услуг, Arcgeodat зарекомендовала себя как надежный партнер для частных лиц и предприятий по всей Молдове. Мы сочетаем традиционный опыт съемки с передовыми технологиями для получения миллиметрово точных и надежных результатов, соответствующих международным стандартам.",
       highlights: [
         "Лицензированные инженеры-геодезисты с международными сертификатами",
         "Современное геодезическое оборудование и GPS-технологии",
